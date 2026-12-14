@@ -23,7 +23,7 @@ deployed on **Sepolia testnet**. Chips have no monetary value.
 > This project is not audited, endorsed or operated by Zama. Use at your own risk.
 
 **Live demo:** [blind-bid-three.vercel.app](https://blind-bid-three.vercel.app/) — connect MetaMask on Sepolia (a little Sepolia ETH for gas) and play a full round
-**Contract (Sepolia):** [0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9](https://sepolia.etherscan.io/address/0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9) · [deploy tx](https://sepolia.etherscan.io/tx/0xfc79946693612404252e81403d16e3d397f8084801353a88714409b3d1045c3a) (block 12337952, record in `deployments/sepolia.json`)
+**Contract (Sepolia):** [0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9](https://sepolia.etherscan.io/address/0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9) · [deploy tx](https://sepolia.etherscan.io/tx/0xfc79946693612404252e81403d16e3d397f8084801353a88714409b3d1045c3a) (block 12337952, record in `deployments/sepolia.json`) — **source verified on Etherscan** (Solidity 0.8.27, optimizer 800 runs), Sourcify, and Routescan
 **Code:** https://github.com/savaezi/blind-bid
 **Video pitch:** _link added at submission_
 **X thread:** _link added at submission — by [@0xmeshki](https://x.com/0xmeshki)_
