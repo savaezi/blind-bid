@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blind Bid — Beat the House, Reveal Nothing</title>
+    <meta
+      name="description"
+      content="A sealed-bid game where your bid and the house bid stay encrypted onchain. Only the result is ever revealed."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <main class="app">
+      <header class="hero">
+        <div class="lock" aria-hidden="true">🔐</div>
+        <h1>BLIND&nbsp;BID</h1>
+        <p class="tagline">Beat the house. Reveal nothing.</p>
+        <p class="sub">
+          Pick a secret bid from 1–127. It is encrypted in your browser before it ever
+          leaves this page. The house bid is generated as encrypted randomness onchain.
+          The contract compares two ciphertexts — and only <em>win or lose</em> is ever revealed.
+        </p>
+        <div class="badges">
+          <span class="badge">FHE encrypted bids</span>
+          <span class="badge">Encrypted onchain randomness</span>
+          <span class="badge">ERC-7984 confidential chips</span>
+          <span class="badge">Sepolia testnet</span>
+        </div>
+      </header>
+
+      <section class="card" id="wallet-card">
+        <div class="row between">
+          <div>
+            <h2>1 · Connect</h2>
+            <p class="hint" id="wallet-status">Connect MetaMask on Sepolia to play. You need a little Sepolia ETH for gas.</p>
+          </div>
+          <button id="connect-btn" class="btn primary">Connect wallet</button>
+        </div>
+        <div class="row contract-row">
+          <label for="contract-input">Contract</label>
+          <input id="contract-input" type="text" spellcheck="false" placeholder="0x… BlindBid address on Sepolia" />
+          <a id="contract-link" class="mini-link" target="_blank" rel="noreferrer" hidden>Etherscan ↗</a>
+        </div>
+        <p class="hint warn" id="contract-warning" hidden>
+          No contract address set yet — deploy the contract first (see the README), then paste the
+          address here or set <code>VITE_CONTRACT_ADDRESS</code>. Nothing is faked in the meantime:
+          rounds only happen onchain.
+        </p>
+      </section>
+
+      <section class="card" id="play-card">
+        <h2>2 · Place your sealed bid</h2>
+        <div class="vault">
+          <div class="vault-side">
+            <span class="vault-label">Your bid</span>
+            <span class="vault-value" id="bid-display">64</span>
+            <span class="vault-note">encrypted before sending</span>
+          </div>
+          <div class="vault-vs">vs</div>
+          <div class="vault-side house">
+            <span class="vault-label">House bid</span>
+            <span class="vault-value cipher" id="house-display">•••</span>
+            <span class="vault-note">encrypted randomness, 0–127</span>
+          </div>
+        </div>
+
+        <input id="bid-slider" type="range" min="1" max="127" value="64" step="1" aria-label="Your bid" />
+        <div class="row between odds">
+          <span>Win chance ≈ <strong id="win-chance">50%</strong></span>
+          <span>If you win: <strong id="payout">+64 chips</strong></span>
+        </div>
+        <p class="hint">
+          Low bids pay more but win less often. Win and you are minted
+          <code>128 − bid</code> confidential ERC-7984 chips — computed and minted
+          without the amount ever being revealed.
+        </p>
+
+        <button id="play-btn" class="btn big" disabled>Encrypt bid &amp; play</button>
+        <ol class="steps" id="steps" hidden>
+          <li data-step="encrypt">Encrypting your bid in the browser…</li>
+          <li data-step="send">Sending the sealed bid onchain…</li>
+          <li data-step="confirm">Waiting for confirmation…</li>
+          <li data-step="decrypt">Decrypting only the result…</li>
+        </ol>
+        <p class="status" id="status" role="status"></p>
+        <div class="result" id="result" hidden></div>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2>Your vault</h2>
+          <button id="balance-btn" class="btn ghost" disabled>Decrypt my chip balance</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span id="stat-score">0</span><label>points (local)</label></div>
+          <div class="stat"><span id="stat-streak">0</span><label>win streak</label></div>
+          <div class="stat"><span id="stat-rounds">0</span><label>rounds played</label></div>
+          <div class="stat"><span id="stat-balance">🔒</span><label>BID chips (encrypted)</label></div>
+        </div>
+        <p class="hint">
+          Your chip balance lives onchain as an encrypted ERC-7984 balance. Only you can
+          decrypt it — that button asks your wallet to sign a decryption authorization.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Round history</h2>
+        <ul class="history" id="history"></ul>
+        <p class="hint" id="history-empty">No rounds yet. Your sealed bids, results and transaction links will appear here.</p>
+      </section>
+
+      <section class="card how">
+        <h2>Why this game can't exist on a transparent chain</h2>
+        <ul>
+          <li><strong>Your bid is never public.</strong> It is encrypted client-side; the chain only stores a ciphertext handle.</li>
+          <li><strong>The house bid is never public either.</strong> It is generated onchain with encrypted randomness (<code>FHE.randEuint8(128)</code>), so nobody can peek and bid exactly one more.</li>
+          <li><strong>The comparison happens on ciphertexts.</strong> <code>won = (bid &gt; house) AND (bid ≤ 127)</code> is computed without decrypting anything.</li>
+          <li><strong>The reward is confidential.</strong> Chips are minted as an ERC-7984 encrypted amount: <code>select(won, 128 − bid, 0)</code>.</li>
+          <li><strong>Exactly one thing is revealed:</strong> whether you won. That is the whole game.</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>Blind Bid is a community-built project using FHE technology for confidential smart contracts, deployed on Sepolia testnet. Chips have no monetary value.</p>
+        <p class="disclaimer">This project is not audited, endorsed or operated by Zama. Use at your own risk.</p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

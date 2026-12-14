@@ -1,0 +1,11 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contract": "BlindBid",
+  "address": "0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9",
+  "deployTx": "0xfc79946693612404252e81403d16e3d397f8084801353a88714409b3d1045c3a",
+  "block": 12337952,
+  "deployer": "0x06B0Aa15Ba43f31419A25f9DC5BD16Ed40380422",
+  "etherscan": "https://sepolia.etherscan.io/address/0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9",
+  "deployTxEtherscan": "https://sepolia.etherscan.io/tx/0xfc79946693612404252e81403d16e3d397f8084801353a88714409b3d1045c3a"
+}
