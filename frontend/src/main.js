@@ -1,5 +1,5 @@
 import "./style.css";
-import { BrowserProvider, Contract, isAddress } from "ethers";
+import { BrowserProvider, Contract, getAddress, isAddress } from "ethers";
 import { initSDK, createInstance, SepoliaConfig } from "@zama-fhe/relayer-sdk/web";
 
 const SEPOLIA_CHAIN_ID = 11155111n;
@@ -65,7 +65,7 @@ function short(addr) {
 }
 function contractAddress() {
   const value = els.contractInput.value.trim();
-  return isAddress(value) ? value : null;
+  return isAddress(value) ? getAddress(value) : null;
 }
 function setStatus(message, isError = false) {
   els.status.textContent = message;
@@ -161,7 +161,7 @@ async function connect() {
   try {
     provider = new BrowserProvider(window.ethereum);
     const accounts = await provider.send("eth_requestAccounts", []);
-    account = accounts[0];
+    account = getAddress(accounts[0]);
     signer = await provider.getSigner();
     await ensureSepolia();
     els.walletStatus.textContent = `Connected: ${short(account)} on Sepolia. Your bids stay sealed — even from us.`;
