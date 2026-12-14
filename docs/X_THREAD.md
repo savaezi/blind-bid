@@ -1,6 +1,6 @@
 # Blind Bid — X thread draft
 
-Replace the placeholders before posting: `[DEMO_URL]`, `[VIDEO_URL]`. Contract address is already filled in. Attach a gameplay screenshot or the pitch video to post 1.
+Before posting: replace `[VIDEO_URL]` with the pitch video link (demo and contract links are filled in). Attach a gameplay screenshot or the pitch video to post 1.
 
 ---
 
@@ -11,7 +11,7 @@ You bid 1–127 against the house. Low bid = big payout, low odds. High bid = sm
 
 Your bid is encrypted in your browser. The house bid is encrypted randomness onchain. Only win/lose is public.
 
-Play it: [DEMO_URL]
+Play it: https://blind-bid-three.vercel.app/
 
 **2/**
 Why can't this exist on a transparent chain?
@@ -42,7 +42,7 @@ Anyone can verify the result from the RoundPlayed event. Nobody can see the bids
 
 **6/**
 Live on Sepolia 👇
-🎮 Demo: [DEMO_URL]
+🎮 Demo: https://blind-bid-three.vercel.app/
 📄 Contract: https://sepolia.etherscan.io/address/0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9
 💻 Code: https://github.com/savaezi/blind-bid
 🎥 3-min pitch: [VIDEO_URL]

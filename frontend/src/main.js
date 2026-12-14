@@ -27,6 +27,11 @@ const els = {
   houseDisplay: $("house-display"),
   winChance: $("win-chance"),
   payout: $("payout"),
+  riskLabel: $("risk-label"),
+  ev: $("ev"),
+  shareRow: $("share-row"),
+  shareBtn: $("share-btn"),
+  againBtn: $("again-btn"),
   play: $("play-btn"),
   steps: $("steps"),
   status: $("status"),
@@ -110,6 +115,42 @@ function renderBid() {
   els.bidDisplay.textContent = bid;
   els.winChance.textContent = `${Math.round((bid / 128) * 100)}%`;
   els.payout.textContent = `+${128 - bid} chips`;
+  // Expected value peaks at bid = 64; label the risk profile so the
+  // strategy choice is legible at a glance.
+  els.ev.textContent = `${((bid / 128) * (128 - bid)).toFixed(1)} chips/round`;
+  els.riskLabel.textContent =
+    bid <= 24 ? "🎯 Long shot" : bid <= 48 ? "Bold" : bid <= 80 ? "⚖️ Balanced" : bid <= 104 ? "Cautious" : "🛡️ Safe";
+  for (const btn of document.querySelectorAll(".preset")) {
+    btn.classList.toggle("active", Number(btn.dataset.bid) === bid);
+  }
+}
+
+let lastResult = null; // { won, roundId } — never includes the bid, so sharing can't leak it
+let cipherTimer = null;
+function startCipherRoll() {
+  const glyphs = ["•••", "▓▒░", "✦✦✦", "▒▓▒", "•••"];
+  let i = 0;
+  els.houseDisplay.classList.add("cipher-rolling");
+  cipherTimer = setInterval(() => {
+    els.houseDisplay.textContent = glyphs[i++ % glyphs.length];
+  }, 220);
+}
+function stopCipherRoll() {
+  clearInterval(cipherTimer);
+  cipherTimer = null;
+  els.houseDisplay.classList.remove("cipher-rolling");
+}
+function celebrate() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement("span");
+    el.className = "confetti";
+    el.textContent = ["🔐", "✨", "🪙", "🎉"][i % 4];
+    el.style.left = `${Math.random() * 100}vw`;
+    el.style.animationDelay = `${Math.random() * 0.5}s`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
 }
 
 function refreshPlayButton() {
@@ -186,7 +227,9 @@ async function play() {
   const bid = Number(els.slider.value);
   els.play.disabled = true;
   els.result.hidden = true;
+  els.shareRow.hidden = true;
   els.houseDisplay.textContent = "•••";
+  startCipherRoll();
   setStatus("");
   try {
     await ensureSepolia();
@@ -254,7 +297,11 @@ async function play() {
     store.save(state);
     renderStats();
 
+    stopCipherRoll();
     els.houseDisplay.textContent = "🔒";
+    lastResult = { won, roundId };
+    els.shareRow.hidden = false;
+    if (won) celebrate();
     els.result.hidden = false;
     els.result.className = `result ${won ? "win" : "lose"}`;
     els.result.innerHTML = won
@@ -262,6 +309,8 @@ async function play() {
       : `💀 The house wins this round.<small>Your bid stays sealed too. Lower bid, bigger payout next time?</small>`;
     setStatus(`Round #${roundId} confirmed. Tx: ${receipt.hash}`);
   } catch (err) {
+    stopCipherRoll();
+    els.houseDisplay.textContent = "•••";
     console.error(err);
     setStatus(`Something went wrong: ${err.shortMessage || err.reason || err.message}`, true);
   } finally {
@@ -317,6 +366,30 @@ async function decryptBalance() {
 const envAddress = import.meta.env.VITE_CONTRACT_ADDRESS;
 if (envAddress && isAddress(envAddress)) els.contractInput.value = envAddress;
 els.slider.addEventListener("input", renderBid);
+for (const btn of document.querySelectorAll(".preset")) {
+  btn.addEventListener("click", () => {
+    els.slider.value = btn.dataset.bid;
+    renderBid();
+  });
+}
+els.againBtn.addEventListener("click", () => {
+  els.result.hidden = true;
+  els.shareRow.hidden = true;
+  els.houseDisplay.textContent = "•••";
+  els.slider.focus();
+});
+els.shareBtn.addEventListener("click", async () => {
+  if (!lastResult) return;
+  // Deliberately no bid and no chip amount: reward = 128 - bid would leak the bid.
+  const text = lastResult.won
+    ? "🔐 I beat the house at Blind Bid — and neither bid was ever revealed. Sealed bids, encrypted randomness, only win/lose is public."
+    : "🔐 The house beat me at Blind Bid — and my bid stays sealed forever. Nobody will ever know how close it was.";
+  const url = "https://blind-bid-three.vercel.app/";
+  if (navigator.share) {
+    try { await navigator.share({ title: "Blind Bid", text, url }); return; } catch { /* fall through to X */ }
+  }
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank", "noreferrer");
+});
 els.contractInput.addEventListener("input", refreshPlayButton);
 els.connect.addEventListener("click", connect);
 els.play.addEventListener("click", play);

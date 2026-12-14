@@ -8,6 +8,13 @@
       name="description"
       content="A sealed-bid game where your bid and the house bid stay encrypted onchain. Only the result is ever revealed."
     />
+    <meta property="og:title" content="Blind Bid — Beat the House, Reveal Nothing" />
+    <meta property="og:description" content="Bid 1–127 against the house. Both bids stay FHE-encrypted onchain; only win or lose is ever revealed. Live on Sepolia." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://blind-bid-three.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Blind Bid — Beat the House, Reveal Nothing" />
+    <meta name="twitter:description" content="A sealed-bid game that only works because the bids stay encrypted. Play it on Sepolia." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
   </head>
   <body>
@@ -38,11 +45,13 @@
           </div>
           <button id="connect-btn" class="btn primary">Connect wallet</button>
         </div>
-        <div class="row contract-row">
-          <label for="contract-input">Contract</label>
-          <input id="contract-input" type="text" spellcheck="false" placeholder="0x… BlindBid address on Sepolia" />
-          <a id="contract-link" class="mini-link" target="_blank" rel="noreferrer" hidden>Etherscan ↗</a>
-        </div>
+        <details class="contract-details">
+          <summary>Contract on Sepolia <a id="contract-link" class="mini-link" target="_blank" rel="noreferrer" hidden>view on Etherscan ↗</a></summary>
+          <div class="row contract-row">
+            <label for="contract-input">Address</label>
+            <input id="contract-input" type="text" spellcheck="false" placeholder="0x… BlindBid address on Sepolia" />
+          </div>
+        </details>
         <p class="hint warn" id="contract-warning" hidden>
           No contract address set yet — deploy the contract first (see the README), then paste the
           address here or set <code>VITE_CONTRACT_ADDRESS</code>. Nothing is faked in the meantime:
@@ -67,10 +76,17 @@
         </div>
 
         <input id="bid-slider" type="range" min="1" max="127" value="64" step="1" aria-label="Your bid" />
+        <div class="presets" role="group" aria-label="Bid strategies">
+          <button type="button" class="preset" data-bid="16">🎯 Long shot · 16</button>
+          <button type="button" class="preset" data-bid="64">⚖️ Balanced · 64</button>
+          <button type="button" class="preset" data-bid="112">🛡️ Safe · 112</button>
+        </div>
         <div class="row between odds">
           <span>Win chance ≈ <strong id="win-chance">50%</strong></span>
+          <span class="risk" id="risk-label">Balanced</span>
           <span>If you win: <strong id="payout">+64 chips</strong></span>
         </div>
+        <p class="hint ev">Expected value ≈ <strong id="ev">32.0 chips/round</strong> — it peaks at a bid of 64. Go lower for glory, higher for safety; the house never sees your choice either way.</p>
         <p class="hint">
           Low bids pay more but win less often. Win and you are minted
           <code>128 − bid</code> confidential ERC-7984 chips — computed and minted
@@ -86,6 +102,10 @@
         </ol>
         <p class="status" id="status" role="status"></p>
         <div class="result" id="result" hidden></div>
+        <div class="row share-row" id="share-row" hidden>
+          <button id="share-btn" class="btn ghost" type="button">Share result (without revealing my bid)</button>
+          <button id="again-btn" class="btn ghost" type="button">Play again</button>
+        </div>
       </section>
 
       <section class="card">
@@ -125,6 +145,7 @@
       <footer>
         <p>Blind Bid is a community-built project using FHE technology for confidential smart contracts, deployed on Sepolia testnet. Chips have no monetary value.</p>
         <p class="disclaimer">This project is not audited, endorsed or operated by Zama. Use at your own risk.</p>
+        <p><a href="https://github.com/savaezi/blind-bid" target="_blank" rel="noreferrer">Source code</a> · <a href="https://sepolia.etherscan.io/address/0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9" target="_blank" rel="noreferrer">Contract</a></p>
       </footer>
     </main>
     <script type="module" src="/src/main.js"></script>

@@ -22,11 +22,11 @@ deployed on **Sepolia testnet**. Chips have no monetary value.
 
 > This project is not audited, endorsed or operated by Zama. Use at your own risk.
 
-**Live demo:** _TODO: add Vercel URL after deploying_
+**Live demo:** [blind-bid-three.vercel.app](https://blind-bid-three.vercel.app/) — connect MetaMask on Sepolia (a little Sepolia ETH for gas) and play a full round
 **Contract (Sepolia):** [0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9](https://sepolia.etherscan.io/address/0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9) · [deploy tx](https://sepolia.etherscan.io/tx/0xfc79946693612404252e81403d16e3d397f8084801353a88714409b3d1045c3a) (block 12337952, record in `deployments/sepolia.json`)
-**Code:** https://github.com/savaezi/blind-bid _(placeholder until pushed)_
-**Video pitch:** _TODO: add link_
-**X thread:** _TODO: add link — by [@0xmeshki](https://x.com/0xmeshki)_
+**Code:** https://github.com/savaezi/blind-bid
+**Video pitch:** _link added at submission_
+**X thread:** _link added at submission — by [@0xmeshki](https://x.com/0xmeshki)_
 **Author:** [@0xmeshki](https://x.com/0xmeshki) · [github.com/savaezi](https://github.com/savaezi)
 
 ---
@@ -170,12 +170,12 @@ Then point the frontend at the contract, either way:
 ## Submission checklist
 
 - [x] Contract deployed to Sepolia; address added above and in `VITE_CONTRACT_ADDRESS`
-- [ ] Frontend deployed (Vercel) and a **full round played end-to-end** on the live URL
-- [ ] Repo public on GitHub with this README (links filled in)
+- [x] Frontend deployed (Vercel: https://blind-bid-three.vercel.app/) and **full rounds played end-to-end** on Sepolia
+- [x] Repo public on GitHub with this README (demo/contract/code links filled in; video/X links added at submission)
 - [ ] 3-minute **real-person** video pitch recorded (script in `docs/PITCH_SCRIPT.md`) — no AI video/voice
 - [ ] X thread/article published introducing the project (draft in `docs/X_THREAD.md`)
-- [ ] Project name does **not** include "Zama" (Blind Bid ✓)
-- [ ] Disclaimer present in app footer and this README ✓
+- [x] Project name does **not** include "Zama" (Blind Bid ✓)
+- [x] Disclaimer present in app footer and this README ✓
 - [ ] Form fields ready: email, GitHub, X (required); LinkedIn/team (optional)
 - [ ] ⚠️ **One project per email, and submissions cannot be edited after submission** — double-check every link before hitting submit
 
