@@ -26,7 +26,7 @@ deployed on **Sepolia testnet**. Chips have no monetary value.
 **Contract (Sepolia):** [0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9](https://sepolia.etherscan.io/address/0x619d75fE1121f5041e20A09C1f2CEDeD64118Bc9) · [deploy tx](https://sepolia.etherscan.io/tx/0xfc79946693612404252e81403d16e3d397f8084801353a88714409b3d1045c3a) (block 12337952, record in `deployments/sepolia.json`) — **source verified on Etherscan** (Solidity 0.8.27, optimizer 800 runs), Sourcify, and Routescan
 **Code:** https://github.com/savaezi/blind-bid
 **Video pitch:** [3-minute pitch](https://drive.google.com/file/d/1o3rTLcIw-wqVZN70lHNbUCyJAbq7aK3a/view?usp=sharing)
-**X thread:** _link added at submission — by [@0xmeshki](https://x.com/0xmeshki)_
+**X thread:** [https://x.com/0xmeshki/status/2132594874977308757](https://x.com/0xmeshki/status/2132594874977308757) — by [@0xmeshki](https://x.com/0xmeshki)
 **Author:** [@0xmeshki](https://x.com/0xmeshki) · [github.com/savaezi](https://github.com/savaezi)
 
 ---
@@ -173,7 +173,7 @@ Then point the frontend at the contract, either way:
 - [x] Frontend deployed (Vercel: https://blind-bid-three.vercel.app/) and **full rounds played end-to-end** on Sepolia
 - [x] Repo public on GitHub with this README (demo/contract/code links filled in; video/X links added at submission)
 - [x] 3-minute **real-person** video pitch recorded (script in `docs/PITCH_SCRIPT.md`) — no AI video/voice
-- [ ] X thread/article published introducing the project (draft in `docs/X_THREAD.md`)
+- [x] X thread/article published introducing the project (draft in `docs/X_THREAD.md`)
 - [x] Project name does **not** include "Zama" (Blind Bid ✓)
 - [x] Disclaimer present in app footer and this README ✓
 - [ ] Form fields ready: email, GitHub, X (required); LinkedIn/team (optional)
